@@ -1,0 +1,26 @@
+!DOCTYPE html><html>
+<head>
+  <title>Cart</title>
+</head>
+<body>
+<h2>Your Cart</h2>
+<ul id="cart"></ul>
+<p id="total"></p><h3>Enter Address</h3>
+<input id="address" placeholder="Delivery Address"><br>
+<button onclick="placeOrder()">Place Order</button><script>
+let cart=JSON.parse(localStorage.getItem('cart'))||[];
+let total=0;
+cart.forEach(item=>{
+  document.getElementById('cart').innerHTML+=`<li>${item.name} - ₹${item.price}</li>`;
+  total+=item.price;
+});
+document.getElementById('total').innerText='Total: ₹'+total;
+
+function placeOrder(){
+  let addr=document.getElementById('address').value;
+  if(!addr){alert('Enter address');return;}
+  localStorage.removeItem('cart');
+  alert('Order Placed! Delivery in 30 mins 🚚');
+}
+</script></body>
+</html>
